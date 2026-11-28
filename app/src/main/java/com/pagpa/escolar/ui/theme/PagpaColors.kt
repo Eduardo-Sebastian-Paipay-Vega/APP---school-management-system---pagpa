@@ -35,6 +35,10 @@ data class PagpaColors(
     val info: Color,
     val error: Color,
     val link: Color,
+    /** Fondo de campos de texto. */
+    val inputContainer: Color,
+    /** Borde de campos de texto en reposo. */
+    val inputBorder: Color,
     val linkHover: Color,
     val gray100: Color,
     val gray200: Color,
@@ -71,6 +75,8 @@ internal val LightPagpaColors = with(PagpaPalette) {
         info = Info,
         error = Error,
         link = Link,
+        inputContainer = Paper,
+        inputBorder = PaperLine,
         linkHover = LinkHover,
         gray100 = Gray100,
         gray200 = Gray200,
@@ -109,6 +115,8 @@ internal val DarkPagpaColors = with(PagpaPalette) {
         info = Cobalt,
         error = DestructiveDark,
         link = LinkOnDark,
+        inputContainer = Gray100Dark,
+        inputBorder = Gray300Dark,
         linkHover = LinkOnDarkHover,
         gray100 = Gray100Dark,
         gray200 = Gray200Dark,

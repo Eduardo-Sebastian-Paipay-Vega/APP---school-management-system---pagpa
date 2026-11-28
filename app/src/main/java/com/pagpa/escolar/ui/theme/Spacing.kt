@@ -26,7 +26,11 @@ data class PagpaSpacing(
 /** Tamaños estándar de componentes. */
 @Immutable
 data class PagpaSizes(
-    val buttonHeight: Dp = 48.dp,
+    val buttonHeight: Dp = 52.dp,
+    /** Área táctil mínima (accesibilidad). */
+    val touchTarget: Dp = 48.dp,
+    /** Contenedor del escudo institucional. */
+    val logo: Dp = 76.dp,
     val iconSm: Dp = 20.dp,
     val iconMd: Dp = 24.dp,
     val iconLg: Dp = 32.dp,

@@ -32,6 +32,18 @@ app/src/main/java/com/pagpa/escolar/
     └── theme/        # Tokens: colores, tipografía, formas, espaciado
 ```
 
+## Imágenes institucionales
+
+Las imágenes del login tienen un placeholder vectorial que hay que reemplazar por las finales:
+
+| Asset | Ruta | Formato recomendado |
+|---|---|---|
+| Escudo oficial | `app/src/main/res/drawable/logo_pagpa.png` | PNG/WebP cuadrado, 512×512 px, fondo transparente |
+| Fondo de cabecera | `app/src/main/res/drawable/bg_header_pagpa.jpg` | JPG/WebP horizontal, ~1080×900 px |
+
+**Importante:** al colocar tu archivo, borra el placeholder del mismo nombre (`logo_pagpa.xml` /
+`bg_header_pagpa.xml`). Android no admite dos recursos con el mismo nombre y el build fallaría.
+
 ## Cómo ejecutarlo
 
 1. Abre la carpeta del proyecto en **Android Studio** (File → Open). La primera vez descargará el Android SDK y las dependencias.
@@ -48,7 +60,7 @@ El APK queda en `app/build/outputs/apk/debug/`.
 
 ## Estado
 
-- [x] Login (sin backend todavía)
+- [x] Login rediseñado: zona del pulgar, autocompletado y teclado (sin backend todavía)
 - [x] Inicio con los módulos escolares
 - [ ] Conexión con backend y autenticación real
 - [ ] Implementación de cada módulo

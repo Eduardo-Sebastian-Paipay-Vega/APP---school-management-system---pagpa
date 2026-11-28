@@ -97,7 +97,11 @@ internal object PagpaPalette {
     val LinkOnDark = Color(0xFFFFFFFF)
     val LinkOnDarkHover = Color(0xFFE9E4DC)
 
-    // ── 5. Pasteles (familias --bbd-*) ────────────────────────────────────
+    // ── 5. Paper (neutros --bbd-paper-*): fondo y borde de campos ─────────
+    val Paper = Color(0xFFF8FAFC)
+    val PaperLine = Color(0xFFE5E7EB)
+
+    // ── 5b. Pasteles (familias --bbd-*) ───────────────────────────────────
     val PinkPastel = Color(0xFFFCE0E4)
     val PinkPastelLight = Color(0xFFFFF0F2)
     val GoldPastel = Color(0xFFFFF5DC)

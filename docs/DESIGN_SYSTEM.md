@@ -10,9 +10,10 @@ borgoña UNSCH, dorado institucional, Inter y Outfit. Los tokens se copiaron de
    La tarea `checkDesignTokens` corre antes de cada build y **falla** si encuentra `Color(0x…)` o `Color.Red`, etc.
 2. **Tipografía solo con `MaterialTheme.typography.*`.** No crear `TextStyle` ni `fontSize` sueltos en pantallas.
 3. **Espaciado con `PagpaTheme.spacing.*`** y tamaños con `PagpaTheme.sizes.*`. No usar `16.dp` sueltos para márgenes.
-4. **Formas con `MaterialTheme.shapes.*`** (radio base 12dp = `--radius: 0.75rem`) y `PillShape` para botones.
-5. **Usar los componentes de `ui/components/`** (`PagpaPrimaryButton`, `PagpaTextField`, `PagpaTopBar`,
-   `PagpaModuleCard`, `PagpaEmptyState`…). Si falta uno, se crea ahí con tokens, no en la pantalla.
+4. **Formas con `MaterialTheme.shapes.*`**: radio base 12dp (`--radius: 0.75rem`) para tarjetas, 14dp (`large`)
+   para botones y campos, `SheetShape` (28dp arriba) para hojas inferiores y `PillShape` para chips.
+5. **Usar los componentes de `ui/components/`** (`PagpaPrimaryButton`, `PagpaSecondaryButton`,
+   `PagpaIconSquareButton`, `PagpaTextLink`, `PagpaTextField`, `PagpaTopBar`, `PagpaModuleCard`, `PagpaEmptyState`…). Si falta uno, se crea ahí con tokens, no en la pantalla.
 6. Un nuevo color se agrega **primero** en `Color.kt` (con el nombre del token web) y luego se expone
    en `PagpaColors.kt` o en el `ColorScheme`.
 
@@ -28,6 +29,18 @@ borgoña UNSCH, dorado institucional, Inter y Outfit. Los tokens se copiaron de
 | `ui/theme/Theme.kt` | `PagpaTheme { }` y accesos `PagpaTheme.colors / spacing / sizes` |
 | `ui/components/` | Componentes estándar |
 | `res/values/colors.xml` | Espejo mínimo para recursos XML (ícono, fondo de ventana) |
+
+## Medidas de controles
+
+| Control | Medida |
+|---|---|
+| Botón principal | 52dp de alto, esquinas 14dp, texto en negrita; deshabilitado = `primary` al 45% (nunca gris) |
+| Botón de ícono cuadrado | 52×52dp (p. ej. huella junto a "Ingresar") |
+| Campo de texto | mín. 52dp, esquinas 14dp, fondo `inputContainer` (`#F8FAFC`), borde `inputBorder` (`#E5E7EB`), foco `primary` |
+| Área táctil mínima | 48×48dp (`PagpaTheme.sizes.touchTarget`) |
+| Escudo institucional | 76dp (`PagpaTheme.sizes.logo`) |
+
+Los campos de login usan `contentType = ContentType.Username / Password` para el autocompletado del sistema.
 
 ## Correspondencia con el web
 

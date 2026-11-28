@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  PLACEHOLDER de la imagen de fondo de la cabecera del login.
+  Reemplázala por una foto institucional: borra este archivo y coloca en esta misma carpeta
+  `bg_header_pagpa.jpg` (o .webp), horizontal, ~1080×900 px. Se recorta para cubrir la
+  cabecera y queda debajo de un degradado borgoña al 85-92%, así que basta con calidad media.
+-->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="360dp"
+    android:height="300dp"
+    android:viewportWidth="360"
+    android:viewportHeight="300">
+    <path
+        android:fillColor="@color/pagpa_brand_dark"
+        android:pathData="M0,0 L360,0 L360,300 L0,300 Z" />
+    <!-- Siluetas de edificio escolar (se ven tenues bajo el degradado) -->
+    <path
+        android:fillColor="@color/pagpa_gold"
+        android:fillAlpha="0.5"
+        android:pathData="M40,300 L40,190 L120,150 L200,190 L200,300 Z" />
+    <path
+        android:fillColor="@color/pagpa_gold"
+        android:fillAlpha="0.35"
+        android:pathData="M180,300 L180,170 L260,120 L340,170 L340,300 Z" />
+    <path
+        android:fillColor="@color/pagpa_gold"
+        android:fillAlpha="0.25"
+        android:pathData="M0,60 L360,10 L360,30 L0,80 Z" />
+</vector>

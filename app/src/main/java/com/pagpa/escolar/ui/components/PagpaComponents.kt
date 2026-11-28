@@ -1,7 +1,18 @@
 package com.pagpa.escolar.ui.components
 
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.text.KeyboardActions
+import androidx.compose.material3.IconButtonDefaults
+import androidx.compose.material3.OutlinedIconButton
+import androidx.compose.material3.TextButton
+import androidx.compose.ui.autofill.ContentType
+import androidx.compose.ui.semantics.contentType
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.dp
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -37,14 +48,17 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.text.input.VisualTransformation
 import androidx.compose.ui.unit.Dp
 import com.pagpa.escolar.ui.theme.PagpaTheme
-import com.pagpa.escolar.ui.theme.PillShape
 
 /*
  * Componentes estándar de PAGPA. Las pantallas usan ESTOS componentes en lugar de los
  * de Material directamente, para que colores, formas y tamaños salgan siempre de los tokens.
  */
 
-/** Botón principal: píldora borgoña, texto blanco. Una sola acción principal por pantalla. */
+/**
+ * Botón principal: borgoña, 52dp de alto, esquinas de 14dp y texto blanco en negrita.
+ * Deshabilitado conserva el borgoña al 45% (no gris) para que se lea como "aún no disponible".
+ * Una sola acción principal por pantalla.
+ */
 @Composable
 fun PagpaPrimaryButton(
     text: String,
@@ -52,23 +66,30 @@ fun PagpaPrimaryButton(
     modifier: Modifier = Modifier,
     enabled: Boolean = true,
 ) {
+    val primary = MaterialTheme.colorScheme.primary
+    val onPrimary = MaterialTheme.colorScheme.onPrimary
     Button(
         onClick = onClick,
         enabled = enabled,
-        shape = PillShape,
+        shape = MaterialTheme.shapes.large,
         colors = ButtonDefaults.buttonColors(
-            containerColor = MaterialTheme.colorScheme.primary,
-            contentColor = MaterialTheme.colorScheme.onPrimary,
+            containerColor = primary,
+            contentColor = onPrimary,
+            disabledContainerColor = primary.copy(alpha = DisabledAlpha),
+            disabledContentColor = onPrimary,
         ),
         modifier = modifier
             .fillMaxWidth()
             .height(PagpaTheme.sizes.buttonHeight),
     ) {
-        Text(text, style = MaterialTheme.typography.labelLarge)
+        Text(text, style = MaterialTheme.typography.labelLarge.copy(fontWeight = FontWeight.Bold))
     }
 }
 
-/** Botón secundario: píldora con borde, para acciones alternativas. */
+/** Opacidad de un botón principal deshabilitado. */
+private const val DisabledAlpha = 0.45f
+
+/** Botón secundario: con borde, mismas medidas que el principal, para acciones alternativas. */
 @Composable
 fun PagpaSecondaryButton(
     text: String,
@@ -79,7 +100,7 @@ fun PagpaSecondaryButton(
     OutlinedButton(
         onClick = onClick,
         enabled = enabled,
-        shape = PillShape,
+        shape = MaterialTheme.shapes.large,
         modifier = modifier
             .fillMaxWidth()
             .height(PagpaTheme.sizes.buttonHeight),
@@ -88,7 +109,48 @@ fun PagpaSecondaryButton(
     }
 }
 
-/** Campo de texto estándar con radio base (12dp) y foco borgoña. */
+/** Botón cuadrado de ícono (52×52dp), p. ej. acceso con huella junto al botón principal. */
+@Composable
+fun PagpaIconSquareButton(
+    icon: ImageVector,
+    contentDescription: String,
+    onClick: () -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    OutlinedIconButton(
+        onClick = onClick,
+        shape = MaterialTheme.shapes.large,
+        border = BorderStroke(1.dp,MaterialTheme.colorScheme.primary),
+        colors = IconButtonDefaults.outlinedIconButtonColors(
+            contentColor = MaterialTheme.colorScheme.primary,
+        ),
+        modifier = modifier.size(PagpaTheme.sizes.buttonHeight),
+    ) {
+        Icon(icon, contentDescription = contentDescription)
+    }
+}
+
+/** Enlace de texto (p. ej. "¿Olvidaste tu contraseña?"), con área táctil mínima de 48dp. */
+@Composable
+fun PagpaTextLink(
+    text: String,
+    onClick: () -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    TextButton(
+        onClick = onClick,
+        colors = ButtonDefaults.textButtonColors(contentColor = MaterialTheme.colorScheme.primary),
+        modifier = modifier.heightIn(min = PagpaTheme.sizes.touchTarget),
+    ) {
+        Text(text, style = MaterialTheme.typography.labelLarge)
+    }
+}
+
+/**
+ * Campo de texto estándar: esquinas de 14dp, fondo `paper`, borde suave en reposo
+ * y borde borgoña al enfocar. `contentType` activa el autocompletado del sistema
+ * (gestor de contraseñas), p. ej. `ContentType.Username` / `ContentType.Password`.
+ */
 @Composable
 fun PagpaTextField(
     value: String,
@@ -99,9 +161,12 @@ fun PagpaTextField(
     trailingIcon: (@Composable () -> Unit)? = null,
     visualTransformation: VisualTransformation = VisualTransformation.None,
     keyboardOptions: KeyboardOptions = KeyboardOptions.Default,
+    keyboardActions: KeyboardActions = KeyboardActions.Default,
+    contentType: ContentType? = null,
     isError: Boolean = false,
     supportingText: String? = null,
 ) {
+    val colors = PagpaTheme.colors
     OutlinedTextField(
         value = value,
         onValueChange = onValueChange,
@@ -111,17 +176,28 @@ fun PagpaTextField(
         trailingIcon = trailingIcon,
         visualTransformation = visualTransformation,
         keyboardOptions = keyboardOptions,
+        keyboardActions = keyboardActions,
         isError = isError,
         supportingText = supportingText?.let { { Text(it) } },
-        shape = MaterialTheme.shapes.medium,
+        shape = MaterialTheme.shapes.large,
         colors = OutlinedTextFieldDefaults.colors(
+            focusedContainerColor = colors.inputContainer,
+            unfocusedContainerColor = colors.inputContainer,
+            disabledContainerColor = colors.inputContainer,
+            errorContainerColor = colors.inputContainer,
             focusedBorderColor = MaterialTheme.colorScheme.primary,
-            unfocusedBorderColor = MaterialTheme.colorScheme.outline,
+            unfocusedBorderColor = colors.inputBorder,
             focusedLabelColor = MaterialTheme.colorScheme.primary,
             cursorColor = MaterialTheme.colorScheme.primary,
             focusedLeadingIconColor = MaterialTheme.colorScheme.primary,
         ),
-        modifier = modifier.fillMaxWidth(),
+        modifier = modifier
+            .fillMaxWidth()
+            .heightIn(min = PagpaTheme.sizes.buttonHeight)
+            .then(
+                if (contentType != null) Modifier.semantics { this.contentType = contentType }
+                else Modifier
+            ),
     )
 }
 

@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  PLACEHOLDER del escudo oficial de PAGPA.
+  Reemplázalo por el escudo real: borra este archivo y coloca en esta misma carpeta
+  `logo_pagpa.png` (o .webp), cuadrado, idealmente 512×512 px con fondo transparente.
+-->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="96dp"
+    android:height="96dp"
+    android:viewportWidth="96"
+    android:viewportHeight="96">
+    <!-- Escudo -->
+    <path
+        android:fillColor="@color/pagpa_brand"
+        android:strokeColor="@color/pagpa_gold"
+        android:strokeWidth="4"
+        android:pathData="M48,8 L80,18 L80,46 C80,66 66,80 48,88 C30,80 16,66 16,46 L16,18 Z" />
+    <!-- Birrete -->
+    <path
+        android:fillColor="@android:color/white"
+        android:pathData="M48,32 L66,40 L48,48 L30,40 Z" />
+    <path
+        android:fillColor="@android:color/white"
+        android:pathData="M37,45 L37,54 C37,59 59,59 59,54 L59,45 L48,50 Z" />
+    <path
+        android:fillColor="@color/pagpa_gold"
+        android:pathData="M63,42 L65,42 L65,56 L63,56 Z" />
+</vector>

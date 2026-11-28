@@ -6,7 +6,7 @@ import androidx.compose.ui.unit.dp
 
 /*
  * Radios del sistema web: `--radius: 0.75rem` (12dp) como radio base.
- * Botones con forma de píldora (9999px en el web).
+ * Botones y campos: 14dp (`large`) para un área táctil firme.
  */
 internal val PagpaShapes = Shapes(
     extraSmall = RoundedCornerShape(4.dp),
@@ -16,5 +16,8 @@ internal val PagpaShapes = Shapes(
     extraLarge = RoundedCornerShape(24.dp), // hojas inferiores, diálogos
 )
 
-/** Forma de píldora para botones (border-radius: 9999px en el web). */
+/** Forma de píldora para chips y etiquetas (border-radius: 9999px en el web). */
 val PillShape = RoundedCornerShape(percent = 50)
+
+/** Hoja inferior (bottom sheet): solo esquinas superiores redondeadas a 28dp. */
+val SheetShape = RoundedCornerShape(topStart = 28.dp, topEnd = 28.dp)
