@@ -69,7 +69,7 @@ Staging: `-Ppagpa.apiUrl=https://staging.pagpa.org/ -Ppagpa.turnstileUrl=https:/
 3. Expón ese puerto al emulador (la app debug abre `http://localhost:3000/movil/turnstile`):
 
    ```powershell
-   & "$env:LOCALAPPDATA\Android\Sdk\platform-toolsdb.exe" reverse tcp:3000 tcp:3000
+   & "$env:LOCALAPPDATA\Android\Sdk\platform-tools\adb.exe" reverse tcp:3000 tcp:3000
    ```
 
 4. Crea un usuario sintético (solo existe en desarrollo, en la D1 local):
