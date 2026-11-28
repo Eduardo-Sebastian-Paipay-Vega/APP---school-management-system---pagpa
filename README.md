@@ -14,15 +14,22 @@ App móvil Android para la gestión escolar: alumnos, asistencia, notas, horario
 
 Se eligió Kotlin + Jetpack Compose porque es el stack nativo que Google recomienda para Android: mejor rendimiento, acceso directo a todas las APIs del sistema y soporte de primera clase en Android Studio.
 
+## Diseño
+
+La app usa los mismos tokens de diseño que el sistema web (borgoña UNSCH `#4F000B`, dorado `#AF8846`,
+Inter y Outfit), con modo claro y oscuro. Es un estándar obligatorio, y el build falla si una pantalla
+usa colores literales. Ver **[docs/DESIGN_SYSTEM.md](docs/DESIGN_SYSTEM.md)**.
+
 ## Estructura
 
 ```
 app/src/main/java/com/pagpa/escolar/
 ├── MainActivity.kt
 └── ui/
+    ├── components/   # Componentes estándar (botones, campos, barra, tarjetas…)
     ├── navigation/   # Rutas y NavHost
     ├── screens/      # Login, Inicio y pantallas de módulos
-    └── theme/        # Colores y tema Material 3
+    └── theme/        # Tokens: colores, tipografía, formas, espaciado
 ```
 
 ## Cómo ejecutarlo

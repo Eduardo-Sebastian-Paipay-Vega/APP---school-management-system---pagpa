@@ -41,6 +41,31 @@ kotlin {
     }
 }
 
+// Estándar de diseño: prohíbe colores literales fuera de ui/theme (ver docs/DESIGN_SYSTEM.md).
+val checkDesignTokens by tasks.registering {
+    group = "verification"
+    description = "Falla si hay colores literales (Color(0x…), Color.Red…) fuera de ui/theme."
+    val sources = fileTree("src/main/java") { include("**/*.kt") }
+    inputs.files(sources)
+    doLast {
+        val literal = Regex("""Color\(0x|Color\.(Red|Blue|Green|Black|White|Gray|Yellow|Cyan|Magenta|DarkGray|LightGray)\b""")
+        val violations = sources.files
+            .filterNot { it.invariantSeparatorsPath.contains("/ui/theme/") }
+            .flatMap { file ->
+                file.readLines().mapIndexedNotNull { i, line ->
+                    if (literal.containsMatchIn(line)) "${file.name}:${i + 1}: ${line.trim()}" else null
+                }
+            }
+        if (violations.isNotEmpty()) {
+            throw GradleException(
+                "Colores literales fuera de ui/theme. Usa MaterialTheme.colorScheme o PagpaTheme.colors:\n" +
+                    violations.joinToString("\n")
+            )
+        }
+    }
+}
+tasks.named("preBuild") { dependsOn(checkDesignTokens) }
+
 dependencies {
     implementation(libs.androidx.core.ktx)
     implementation(libs.androidx.lifecycle.runtime.ktx)

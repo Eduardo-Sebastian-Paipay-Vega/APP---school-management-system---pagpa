@@ -1,4 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- Espejo XML de los tokens de ui/theme/Color.kt (solo para recursos que Compose no controla). -->
 <resources>
-    <color name="ic_launcher_background">#1E3A8A</color>
+    <color name="pagpa_brand">#4F000B</color>
+    <color name="pagpa_brand_dark">#3A0008</color>
+    <color name="pagpa_gold">#AF8846</color>
+    <color name="ic_launcher_background">@color/pagpa_brand</color>
 </resources>

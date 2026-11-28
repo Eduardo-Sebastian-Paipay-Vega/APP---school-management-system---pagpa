@@ -1,0 +1,38 @@
+package com.pagpa.escolar.ui.theme
+
+import androidx.compose.runtime.Immutable
+import androidx.compose.runtime.staticCompositionLocalOf
+import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.dp
+
+/**
+ * Escala de espaciado en múltiplos de 4dp (equivale a la escala de Tailwind: 1 = 4px).
+ * Uso: `PagpaTheme.spacing.lg`. No usar valores sueltos de dp para márgenes y separaciones.
+ */
+@Immutable
+data class PagpaSpacing(
+    val xxs: Dp = 2.dp,
+    val xs: Dp = 4.dp,
+    val sm: Dp = 8.dp,
+    val md: Dp = 12.dp,
+    val lg: Dp = 16.dp,
+    val xl: Dp = 24.dp,
+    val xxl: Dp = 32.dp,
+    val xxxl: Dp = 48.dp,
+    /** Margen lateral estándar de pantalla. */
+    val screen: Dp = 20.dp,
+)
+
+/** Tamaños estándar de componentes. */
+@Immutable
+data class PagpaSizes(
+    val buttonHeight: Dp = 48.dp,
+    val iconSm: Dp = 20.dp,
+    val iconMd: Dp = 24.dp,
+    val iconLg: Dp = 32.dp,
+    val iconXl: Dp = 56.dp,
+    val avatar: Dp = 56.dp,
+)
+
+internal val LocalPagpaSpacing = staticCompositionLocalOf { PagpaSpacing() }
+internal val LocalPagpaSizes = staticCompositionLocalOf { PagpaSizes() }
