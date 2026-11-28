@@ -21,7 +21,10 @@ class AuthRepository(
 
     /** Inicia sesión con usuario, correo o DNI. */
     suspend fun login(identifier: String, password: String): ApiResult<AuthUser> {
-        val token = turnstile.token(ACTION_LOGIN) ?: return ApiResult.Fail(TurnstileMissing)
+        val token = when (val t = turnstile.token(ACTION_LOGIN)) {
+            is TurnstileOutcome.Token -> t.value
+            else -> return ApiResult.Fail(t.toFailure())
+        }
         return when (val r = apiCall { api.login(LoginRequest(identifier.trim(), password, turnstileToken = token)) }) {
             is ApiResult.Ok -> {
                 session.start(r.value)
@@ -62,7 +65,10 @@ class AuthRepository(
 
     /** Envía el correo de recuperación. El backend responde igual exista o no la cuenta. */
     suspend fun forgotPassword(identifier: String): ApiResult<String> {
-        val token = turnstile.token(ACTION_FORGOT) ?: return ApiResult.Fail(TurnstileMissing)
+        val token = when (val t = turnstile.token(ACTION_FORGOT)) {
+            is TurnstileOutcome.Token -> t.value
+            else -> return ApiResult.Fail(t.toFailure())
+        }
         return when (val r = apiCall { api.forgotPassword(ForgotPasswordRequest(identifier.trim(), turnstileToken = token)) }) {
             is ApiResult.Ok -> ApiResult.Ok(r.value.message)
             is ApiResult.Fail -> r
@@ -79,10 +85,20 @@ class AuthRepository(
     private companion object {
         const val ACTION_LOGIN = "login"
         const val ACTION_FORGOT = "forgot_password"
-        val TurnstileMissing = ApiFailure.Server(
-            httpStatus = 0,
-            code = "TURNSTILE_NOT_CONFIGURED",
-            userMessage = "La verificación de seguridad aún no está disponible en esta versión de la app.",
-        )
+
+        /** Errores locales de Turnstile (httpStatus 0: no hubo llamada al backend). */
+        fun TurnstileOutcome.toFailure(): ApiFailure = when (this) {
+            TurnstileOutcome.Cancelled -> ApiFailure.Server(
+                0, "TURNSTILE_CANCELLED", "Completa la verificación de seguridad para continuar.",
+            )
+            is TurnstileOutcome.Failed -> ApiFailure.Server(
+                0, "TURNSTILE_FAILED",
+                "No se pudo completar la verificación de seguridad. Revisa tu conexión e inténtalo de nuevo.",
+            )
+            TurnstileOutcome.NotConfigured, is TurnstileOutcome.Token -> ApiFailure.Server(
+                0, "TURNSTILE_NOT_CONFIGURED",
+                "La verificación de seguridad aún no está disponible en esta versión de la app.",
+            )
+        }
     }
 }

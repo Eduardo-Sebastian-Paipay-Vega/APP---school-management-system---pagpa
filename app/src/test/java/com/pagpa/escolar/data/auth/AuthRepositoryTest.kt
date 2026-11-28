@@ -7,6 +7,8 @@ import com.pagpa.escolar.data.network.CookieStorage
 import com.pagpa.escolar.data.network.PagpaJson
 import com.pagpa.escolar.data.network.RefreshCookieJar
 import com.pagpa.escolar.data.network.TokenAuthenticator
+import kotlinx.coroutines.async
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.test.runTest
 import okhttp3.MediaType.Companion.toMediaType
 import okhttp3.OkHttpClient
@@ -194,5 +196,39 @@ class AuthRepositoryTest {
         assertEquals("/api/v1/auth/refresh-token", server.takeRequest().path)
         assertEquals("Bearer nuevo", server.takeRequest().getHeader("Authorization"))
         assertEquals("nuevo", session.accessToken)
+    }
+
+    @Test
+    fun `verificacion cancelada no llama al servidor`() = runTest {
+        val webView = WebViewTurnstileTokenProvider("https://pagpa.org/movil/turnstile")
+        val repo2 = AuthRepository(api, session, cookies, webView)
+
+        val login = async { repo2.login("ana", "Clave1234") }
+        val request = webView.pending.first { it != null }!!
+        assertEquals("https://pagpa.org/movil/turnstile?action=login", request.url)
+        webView.complete(request, TurnstileOutcome.Cancelled)
+
+        val failure = (login.await() as ApiResult.Fail).failure as ApiFailure.Server
+        assertEquals("TURNSTILE_CANCELLED", failure.code)
+        assertNull(webView.pending.value)
+        assertEquals(0, server.requestCount)
+    }
+
+    @Test
+    fun `token del WebView se envia al backend`() = runTest {
+        val webView = WebViewTurnstileTokenProvider("https://pagpa.org/movil/turnstile")
+        val repo2 = AuthRepository(api, session, cookies, webView)
+        server.enqueue(MockResponse().setBody(sessionJson("a1")).addHeader("Set-Cookie", refreshCookie()))
+
+        val login = async { repo2.forgotPassword("ana").let { repo2.login("ana", "Clave1234") } }
+        val forgot = webView.pending.first { it != null }!!
+        assertEquals("forgot_password", forgot.action)
+        webView.complete(forgot, TurnstileOutcome.Failed("network"))
+        val loginReq = webView.pending.first { it != null && it !== forgot }!!
+        webView.complete(loginReq, TurnstileOutcome.Token("tok-real"))
+
+        assertTrue(login.await() is ApiResult.Ok)
+        assertEquals(1, server.requestCount) // forgot falló antes de llamar al servidor
+        assertTrue(server.takeRequest().body.readUtf8().contains("\"turnstileToken\":\"tok-real\""))
     }
 }

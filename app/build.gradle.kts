@@ -6,6 +6,11 @@ plugins {
 }
 
 /** URL del API: propiedad `pagpa.apiUrl` si existe; si no, el valor por defecto. Siempre termina en "/". */
+fun prop(name: String): String? = (findProperty(name) as String?)?.trim()?.takeIf { it.isNotEmpty() }
+
+/** Página de Turnstile para el WebView: propiedad `pagpa.turnstileUrl` si existe; si no, el valor por defecto. */
+fun turnstileUrl(default: String): String = prop("pagpa.turnstileUrl") ?: default
+
 fun apiUrl(default: String): String =
     ((findProperty("pagpa.apiUrl") as String?)?.trim()?.takeIf { it.isNotEmpty() } ?: default)
         .let { if (it.endsWith("/")) it else "$it/" }
@@ -24,7 +29,9 @@ android {
 
         // URL del API en producción. Se puede sobrescribir con -Ppagpa.apiUrl=... o en gradle.properties.
         buildConfigField("String", "API_BASE_URL", "\"${apiUrl("https://pagpa.org/")}\"")
-        // Token de Turnstile: vacío en producción (se obtiene del widget real, pendiente).
+        // Turnstile: el widget se resuelve en un WebView con esta página del sitio (el token es para pagpa.org).
+        buildConfigField("String", "TURNSTILE_PAGE_URL", "\"${turnstileUrl("https://pagpa.org/movil/turnstile")}\"")
+        // Token fijo que reemplaza al WebView. Vacío = usar el WebView. Solo para pruebas locales.
         buildConfigField("String", "TURNSTILE_TEST_TOKEN", "\"\"")
     }
 
@@ -32,8 +39,11 @@ android {
         debug {
             // Emulador → backend local (`wrangler dev --port 8799`) en la PC. Sobrescribible con -Ppagpa.apiUrl.
             buildConfigField("String", "API_BASE_URL", "\"${apiUrl("http://10.0.2.2:8799/")}\"")
-            // Token de prueba público de Cloudflare: solo válido con la clave secreta de prueba en desarrollo.
-            buildConfigField("String", "TURNSTILE_TEST_TOKEN", "\"XXXX.DUMMY.TOKEN.XXXX\"")
+            // Front web local (`next dev`, puerto 3000) visto desde el emulador con `adb reverse tcp:3000 tcp:3000`.
+            buildConfigField("String", "TURNSTILE_PAGE_URL", "\"${turnstileUrl("http://localhost:3000/movil/turnstile")}\"")
+            // -Ppagpa.turnstileTestToken=XXXX.DUMMY.TOKEN.XXXX salta el WebView (token de prueba público de
+            // Cloudflare; solo lo acepta el backend en desarrollo con la clave secreta de prueba).
+            buildConfigField("String", "TURNSTILE_TEST_TOKEN", "\"${prop("pagpa.turnstileTestToken").orEmpty()}\"")
         }
         release {
             isMinifyEnabled = true
@@ -101,6 +111,7 @@ dependencies {
     implementation(libs.okhttp)
     implementation(libs.okhttp.logging)
     implementation(libs.kotlinx.serialization.json)
+    implementation(libs.androidx.webkit)
 
     testImplementation(libs.junit)
     testImplementation(libs.okhttp.mockwebserver)

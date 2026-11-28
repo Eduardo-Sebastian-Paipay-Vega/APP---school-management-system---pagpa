@@ -36,6 +36,8 @@ data class PagpaSizes(
     val iconLg: Dp = 32.dp,
     val iconXl: Dp = 56.dp,
     val avatar: Dp = 56.dp,
+    /** Alto del área de la verificación Turnstile (el desafío interactivo puede crecer). */
+    val challenge: Dp = 320.dp,
 )
 
 internal val LocalPagpaSpacing = staticCompositionLocalOf { PagpaSpacing() }

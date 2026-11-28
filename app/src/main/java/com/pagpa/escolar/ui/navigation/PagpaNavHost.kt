@@ -14,6 +14,7 @@ import androidx.navigation.compose.rememberNavController
 import com.pagpa.escolar.AppContainer
 import com.pagpa.escolar.PagpaApplication
 import com.pagpa.escolar.data.auth.SessionState
+import com.pagpa.escolar.ui.components.TurnstileHost
 import com.pagpa.escolar.ui.screens.HomeScreen
 import com.pagpa.escolar.ui.screens.LoginRoute
 import com.pagpa.escolar.ui.screens.ModuleScreen
@@ -63,6 +64,9 @@ fun PagpaNavHost() {
     }
 
     PagpaGraph(navController, start, container, sessionState)
+
+    // Verificación Turnstile (WebView) cuando el login o la recuperación de clave la piden.
+    container.turnstileWebView?.let { TurnstileHost(it) }
 }
 
 @Composable

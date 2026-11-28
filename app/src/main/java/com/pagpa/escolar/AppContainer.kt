@@ -5,6 +5,8 @@ import com.pagpa.escolar.data.auth.AuthApi
 import com.pagpa.escolar.data.auth.AuthRepository
 import com.pagpa.escolar.data.auth.SessionManager
 import com.pagpa.escolar.data.auth.StaticTurnstileTokenProvider
+import com.pagpa.escolar.data.auth.TurnstileTokenProvider
+import com.pagpa.escolar.data.auth.WebViewTurnstileTokenProvider
 import com.pagpa.escolar.data.network.BearerInterceptor
 import com.pagpa.escolar.data.network.CookieStorage
 import com.pagpa.escolar.data.network.PagpaJson
@@ -65,11 +67,21 @@ class AppContainer(context: Context) {
             .build()
     )
 
+    /**
+     * Turnstile con el widget real en un WebView (`TurnstileHost` lo muestra). `null` si la compilación
+     * usa un token fijo de prueba (`-Ppagpa.turnstileTestToken=...`).
+     */
+    val turnstileWebView: WebViewTurnstileTokenProvider? =
+        if (BuildConfig.TURNSTILE_TEST_TOKEN.isBlank()) WebViewTurnstileTokenProvider(BuildConfig.TURNSTILE_PAGE_URL) else null
+
+    private val turnstile: TurnstileTokenProvider =
+        turnstileWebView ?: StaticTurnstileTokenProvider(BuildConfig.TURNSTILE_TEST_TOKEN)
+
     val authRepository = AuthRepository(
         api = authApi,
         session = session,
         cookies = cookieJar,
-        turnstile = StaticTurnstileTokenProvider(BuildConfig.TURNSTILE_TEST_TOKEN),
+        turnstile = turnstile,
     )
 
     private companion object {

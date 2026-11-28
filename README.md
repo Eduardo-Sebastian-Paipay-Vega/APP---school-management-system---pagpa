@@ -76,5 +76,6 @@ El APK queda en `app/build/outputs/apk/debug/`. Pruebas unitarias: `./gradlew te
 - [x] Login rediseñado: zona del pulgar, autocompletado y teclado
 - [x] Login real contra el backend, sesión persistente, recuperación de contraseña y cierre de sesión
 - [x] Inicio con los módulos escolares y saludo con el usuario
-- [ ] Turnstile para la app en producción (ver docs/AUTENTICACION.md)
+- [x] Turnstile en WebView (página `/movil/turnstile` del sitio)
+- [ ] Desplegar `/movil/turnstile` en pagpa.org (ver docs/AUTENTICACION.md)
 - [ ] Implementación de cada módulo
