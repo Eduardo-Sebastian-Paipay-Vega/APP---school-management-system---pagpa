@@ -10,6 +10,8 @@ App móvil Android para la gestión escolar: alumnos, asistencia, notas, horario
 | UI | Jetpack Compose + Material 3 |
 | Navegación | Navigation Compose |
 | Build | Gradle 8.13 (Kotlin DSL) + catálogo de versiones (`gradle/libs.versions.toml`) |
+| Red | Retrofit + OkHttp + kotlinx.serialization |
+| Sesión | Access token en memoria; refresh token cifrado con Android Keystore |
 | Android | minSdk 26 (Android 8.0) · targetSdk 36 |
 
 Se eligió Kotlin + Jetpack Compose porque es el stack nativo que Google recomienda para Android: mejor rendimiento, acceso directo a todas las APIs del sistema y soporte de primera clase en Android Studio.
@@ -25,6 +27,11 @@ usa colores literales. Ver **[docs/DESIGN_SYSTEM.md](docs/DESIGN_SYSTEM.md)**.
 ```
 app/src/main/java/com/pagpa/escolar/
 ├── MainActivity.kt
+├── PagpaApplication.kt / AppContainer.kt   # Arranque e inyección de dependencias
+├── data/
+│   ├── auth/         # Login, sesión, recuperación de contraseña
+│   ├── network/      # Cliente HTTP, cookie de refresh, renovación automática del token
+│   └── security/     # Almacenamiento cifrado (Android Keystore)
 └── ui/
     ├── components/   # Componentes estándar (botones, campos, barra, tarjetas…)
     ├── navigation/   # Rutas y NavHost
@@ -44,6 +51,12 @@ Las imágenes del login tienen un placeholder vectorial que hay que reemplazar p
 **Importante:** al colocar tu archivo, borra el placeholder del mismo nombre (`logo_pagpa.xml` /
 `bg_header_pagpa.xml`). Android no admite dos recursos con el mismo nombre y el build fallaría.
 
+## Backend
+
+La app usa el mismo backend que el sistema web (Worker en `school-management-system/backend`).
+Cómo funciona el login, cómo probarlo con el backend local y qué falta para producción:
+**[docs/AUTENTICACION.md](docs/AUTENTICACION.md)**.
+
 ## Cómo ejecutarlo
 
 1. Abre la carpeta del proyecto en **Android Studio** (File → Open). La primera vez descargará el Android SDK y las dependencias.
@@ -56,11 +69,12 @@ Desde la terminal (requiere JDK 17+ y el Android SDK):
 ./gradlew assembleDebug
 ```
 
-El APK queda en `app/build/outputs/apk/debug/`.
+El APK queda en `app/build/outputs/apk/debug/`. Pruebas unitarias: `./gradlew testDebugUnitTest`.
 
 ## Estado
 
-- [x] Login rediseñado: zona del pulgar, autocompletado y teclado (sin backend todavía)
-- [x] Inicio con los módulos escolares
-- [ ] Conexión con backend y autenticación real
+- [x] Login rediseñado: zona del pulgar, autocompletado y teclado
+- [x] Login real contra el backend, sesión persistente, recuperación de contraseña y cierre de sesión
+- [x] Inicio con los módulos escolares y saludo con el usuario
+- [ ] Turnstile para la app en producción (ver docs/AUTENTICACION.md)
 - [ ] Implementación de cada módulo

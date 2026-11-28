@@ -9,6 +9,8 @@ import androidx.compose.material3.IconButtonDefaults
 import androidx.compose.material3.OutlinedIconButton
 import androidx.compose.material3.TextButton
 import androidx.compose.ui.autofill.ContentType
+import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.contentType
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
@@ -65,11 +67,13 @@ fun PagpaPrimaryButton(
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
     enabled: Boolean = true,
+    /** Muestra un indicador de progreso en lugar del texto e ignora toques. */
+    loading: Boolean = false,
 ) {
     val primary = MaterialTheme.colorScheme.primary
     val onPrimary = MaterialTheme.colorScheme.onPrimary
     Button(
-        onClick = onClick,
+        onClick = { if (!loading) onClick() },
         enabled = enabled,
         shape = MaterialTheme.shapes.large,
         colors = ButtonDefaults.buttonColors(
@@ -82,7 +86,17 @@ fun PagpaPrimaryButton(
             .fillMaxWidth()
             .height(PagpaTheme.sizes.buttonHeight),
     ) {
-        Text(text, style = MaterialTheme.typography.labelLarge.copy(fontWeight = FontWeight.Bold))
+        if (loading) {
+            CircularProgressIndicator(
+                color = onPrimary,
+                strokeWidth = PagpaTheme.spacing.xxs,
+                modifier = Modifier
+                    .size(PagpaTheme.sizes.iconMd)
+                    .semantics { contentDescription = "Cargando" },
+            )
+        } else {
+            Text(text, style = MaterialTheme.typography.labelLarge.copy(fontWeight = FontWeight.Bold))
+        }
     }
 }
 
@@ -165,6 +179,7 @@ fun PagpaTextField(
     contentType: ContentType? = null,
     isError: Boolean = false,
     supportingText: String? = null,
+    enabled: Boolean = true,
 ) {
     val colors = PagpaTheme.colors
     OutlinedTextField(
@@ -172,6 +187,7 @@ fun PagpaTextField(
         onValueChange = onValueChange,
         label = { Text(label) },
         singleLine = true,
+        enabled = enabled,
         leadingIcon = leadingIcon?.let { { Icon(it, contentDescription = null) } },
         trailingIcon = trailingIcon,
         visualTransformation = visualTransformation,

@@ -43,6 +43,10 @@ import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.rememberUpdatedState
+import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -84,22 +88,54 @@ private const val OverlayTop = 0.85f
 private const val OverlayBottom = 0.92f
 
 /**
- * Pantalla de inicio de sesión (diseño "thumb zone": 40% cabecera / 60% hoja inferior).
+ * Login conectado al backend (`POST /api/v1/auth/login`). Lo usa la navegación.
+ * `onLoginSuccess` se llama cuando el servidor acepta las credenciales.
+ */
+@Composable
+fun LoginRoute(
+    onLoginSuccess: () -> Unit,
+    viewModel: LoginViewModel = viewModel(factory = LoginViewModel.Factory),
+) {
+    val estado by viewModel.state.collectAsState()
+    val snackbarHostState = remember { SnackbarHostState() }
+    val alExito by rememberUpdatedState(onLoginSuccess)
+
+    LaunchedEffect(viewModel) {
+        viewModel.eventos.collect { evento ->
+            when (evento) {
+                LoginEvent.Exito -> alExito()
+                is LoginEvent.Mensaje -> snackbarHostState.showSnackbar(evento.texto)
+            }
+        }
+    }
+
+    LoginScreen(
+        estado = estado,
+        onIngresar = viewModel::ingresar,
+        onRecuperarClave = viewModel::recuperarClave,
+        onCampoEditado = viewModel::limpiarError,
+        snackbarHostState = snackbarHostState,
+    )
+}
+
+/**
+ * Pantalla de inicio de sesión (diseño "thumb zone": 40% cabecera / 60% hoja inferior). Sin lógica de red.
  *
- * - `onLoginSuccess`: se llama al pulsar "Ingresar" con el formulario válido.
- * - `onForgotPassword` / `onHelp`: si no se pasan, muestran un aviso de "próximamente".
+ * - `onIngresar(usuario, clave)`: al pulsar "Ingresar" o "Listo" en el teclado con el formulario válido.
+ * - `onRecuperarClave(usuario)` / `onHelp`: si no se pasan, muestran un aviso de "próximamente".
  * - `onBiometricLogin`: si se pasa (usuario recurrente con huella registrada), aparece el
  *   botón de huella junto a "Ingresar". Si es `null`, el botón no se muestra.
- *
- * TODO: conectar con el backend de autenticación (por ahora solo exige que los campos no estén vacíos).
  */
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
 fun LoginScreen(
-    onLoginSuccess: () -> Unit,
-    onForgotPassword: (() -> Unit)? = null,
+    estado: LoginUiState = LoginUiState(),
+    onIngresar: (usuario: String, clave: String) -> Unit,
+    onRecuperarClave: ((usuario: String) -> Unit)? = null,
     onHelp: (() -> Unit)? = null,
     onBiometricLogin: (() -> Unit)? = null,
+    onCampoEditado: () -> Unit = {},
+    snackbarHostState: SnackbarHostState = remember { SnackbarHostState() },
 ) {
     var usuario by rememberSaveable { mutableStateOf("") }
     var clave by rememberSaveable { mutableStateOf("") }
@@ -110,7 +146,6 @@ fun LoginScreen(
     val spacing = PagpaTheme.spacing
     val sizes = PagpaTheme.sizes
     val focusManager = LocalFocusManager.current
-    val snackbarHostState = remember { SnackbarHostState() }
     val scope = rememberCoroutineScope()
     val avisoProximamente: () -> Unit = {
         scope.launch { snackbarHostState.showSnackbar("Disponible próximamente") }
@@ -124,9 +159,9 @@ fun LoginScreen(
     )
 
     val ingresar = {
-        if (puedeIngresar) {
+        if (puedeIngresar && !estado.cargando) {
             focusManager.clearFocus()
-            onLoginSuccess()
+            onIngresar(usuario, clave)
         }
     }
 
@@ -246,7 +281,9 @@ fun LoginScreen(
                     Column {
                         PagpaTextField(
                             value = usuario,
-                            onValueChange = { usuario = it },
+                            onValueChange = { usuario = it; onCampoEditado() },
+                            enabled = !estado.cargando,
+                            isError = estado.error != null,
                             label = "Usuario o DNI",
                             leadingIcon = Icons.Outlined.Badge,
                             contentType = ContentType.Username,
@@ -255,7 +292,10 @@ fun LoginScreen(
                         Spacer(Modifier.height(spacing.md))
                         PagpaTextField(
                             value = clave,
-                            onValueChange = { clave = it },
+                            onValueChange = { clave = it; onCampoEditado() },
+                            enabled = !estado.cargando,
+                            isError = estado.error != null,
+                            supportingText = estado.error,
                             label = "Contraseña",
                             leadingIcon = Icons.Outlined.Lock,
                             contentType = ContentType.Password,
@@ -277,7 +317,9 @@ fun LoginScreen(
                         )
                         PagpaTextLink(
                             text = "¿Olvidaste tu contraseña?",
-                            onClick = onForgotPassword ?: avisoProximamente,
+                            onClick = {
+                                if (onRecuperarClave != null) onRecuperarClave(usuario) else avisoProximamente()
+                            },
                             modifier = Modifier.align(Alignment.End),
                         )
                         Spacer(Modifier.height(spacing.sm))
@@ -289,6 +331,7 @@ fun LoginScreen(
                                 text = "Ingresar",
                                 onClick = ingresar,
                                 enabled = puedeIngresar,
+                                loading = estado.cargando,
                                 modifier = Modifier.weight(1f),
                             )
                             if (onBiometricLogin != null) {
@@ -369,11 +412,19 @@ private const val LogoPaddingRatio = 10
 @Preview(showBackground = true, heightDp = 800)
 @Composable
 private fun LoginPreview() {
-    PagpaTheme { LoginScreen(onLoginSuccess = {}) }
+    PagpaTheme { LoginScreen(onIngresar = { _, _ -> }) }
+}
+
+@Preview(showBackground = true, heightDp = 800, name = "Error de credenciales")
+@Composable
+private fun LoginErrorPreview() {
+    PagpaTheme {
+        LoginScreen(estado = LoginUiState(error = "Usuario o contraseña incorrectos."), onIngresar = { _, _ -> })
+    }
 }
 
 @Preview(showBackground = true, heightDp = 800, name = "Con huella")
 @Composable
 private fun LoginBiometricPreview() {
-    PagpaTheme { LoginScreen(onLoginSuccess = {}, onBiometricLogin = {}) }
+    PagpaTheme { LoginScreen(onIngresar = { _, _ -> }, onBiometricLogin = {}) }
 }

@@ -24,7 +24,14 @@ import com.pagpa.escolar.ui.components.PagpaTopBar
 import com.pagpa.escolar.ui.theme.PagpaTheme
 
 @Composable
-fun HomeScreen(onModuleClick: (SchoolModule) -> Unit, onLogout: () -> Unit) {
+fun HomeScreen(
+    onModuleClick: (SchoolModule) -> Unit,
+    onLogout: () -> Unit,
+    /** Primer nombre del usuario para el saludo; `null` muestra "Bienvenido". */
+    nombre: String? = null,
+    /** Rol principal (p. ej. "SECRETARIA"), se muestra bajo el saludo. */
+    rol: String? = null,
+) {
     val spacing = PagpaTheme.spacing
 
     Scaffold(
@@ -53,9 +60,12 @@ fun HomeScreen(onModuleClick: (SchoolModule) -> Unit, onLogout: () -> Unit) {
                     verticalArrangement = Arrangement.spacedBy(spacing.xs),
                     modifier = Modifier.padding(bottom = spacing.sm),
                 ) {
-                    Text("Bienvenido", style = MaterialTheme.typography.headlineMedium)
                     Text(
-                        "Elige un módulo para comenzar",
+                        if (nombre.isNullOrBlank()) "Bienvenido" else "Hola, $nombre",
+                        style = MaterialTheme.typography.headlineMedium,
+                    )
+                    Text(
+                        listOfNotNull(rol?.let(::rolLegible), "Elige un módulo para comenzar").joinToString(" · "),
                         style = MaterialTheme.typography.bodyMedium,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
@@ -72,8 +82,11 @@ fun HomeScreen(onModuleClick: (SchoolModule) -> Unit, onLogout: () -> Unit) {
     }
 }
 
+/** "SECRETARIA" → "Secretaria", "DIRECTOR_ACADEMICO" → "Director academico". */
+private fun rolLegible(rol: String) = rol.replace('_', ' ').lowercase().replaceFirstChar { it.uppercase() }
+
 @Preview(showBackground = true)
 @Composable
 private fun HomePreview() {
-    PagpaTheme { HomeScreen(onModuleClick = {}, onLogout = {}) }
+    PagpaTheme { HomeScreen(onModuleClick = {}, onLogout = {}, nombre = "Ana", rol = "SECRETARIA") }
 }
