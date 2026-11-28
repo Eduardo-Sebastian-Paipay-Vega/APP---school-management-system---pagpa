@@ -1,3 +1,5 @@
+import java.util.Properties
+
 plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.kotlin.android)
@@ -35,6 +37,22 @@ android {
         buildConfigField("String", "TURNSTILE_TEST_TOKEN", "\"\"")
     }
 
+    // Firma de la release: `keystore.properties` en la raíz (fuera de git) con storeFile, storePassword,
+    // keyAlias y keyPassword. Sin ese archivo, -Ppagpa.debugSignedRelease=true firma con la clave debug
+    // (solo para probar la release en un emulador o teléfono propio; Google Play la rechaza).
+    val keystoreFile = rootProject.file("keystore.properties")
+    signingConfigs {
+        if (keystoreFile.exists()) {
+            create("release") {
+                val k = Properties().apply { keystoreFile.inputStream().use { load(it) } }
+                storeFile = rootProject.file(k.getProperty("storeFile"))
+                storePassword = k.getProperty("storePassword")
+                keyAlias = k.getProperty("keyAlias")
+                keyPassword = k.getProperty("keyPassword")
+            }
+        }
+    }
+
     buildTypes {
         debug {
             // Emulador → backend local (`wrangler dev --port 8799`) en la PC. Sobrescribible con -Ppagpa.apiUrl.
@@ -47,6 +65,12 @@ android {
         }
         release {
             isMinifyEnabled = true
+            isShrinkResources = true
+            signingConfig = when {
+                keystoreFile.exists() -> signingConfigs.getByName("release")
+                prop("pagpa.debugSignedRelease") == "true" -> signingConfigs.getByName("debug")
+                else -> null
+            }
             proguardFiles(
                 getDefaultProguardFile("proguard-android-optimize.txt"),
                 "proguard-rules.pro"

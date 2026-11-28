@@ -93,8 +93,31 @@ Para un teléfono real en la misma red, compila con `-Ppagpa.apiUrl=http://<IP-d
 Nota: en el emulador con GPU por software, la primera vez que se crea un WebView en el proceso puede tardar
 varios segundos (carga de Chromium) y el sistema puede mostrar "no responde" si se pulsan teclas en ese momento.
 
-## Pendiente antes de producción
+## Versión release
 
-1. **Desplegar `/movil/turnstile`** en el front web (`pagpa.org`). Hasta entonces el login de la release falla
-   con "No se pudo completar la verificación de seguridad".
-2. **Cookie `Secure`.** En producción la cookie de refresh es `Secure` y requiere HTTPS (ya es el caso en release).
+```powershell
+.\gradlew assembleRelease
+```
+
+- Apunta a `https://pagpa.org/` (API y página de Turnstile). Se minimiza con R8.
+- **Firma:** crea `keystore.properties` en la raíz (está en `.gitignore`, nunca se sube):
+
+  ```properties
+  storeFile=../claves/pagpa-release.jks
+  storePassword=...
+  keyAlias=pagpa
+  keyPassword=...
+  ```
+
+  Sin ese archivo, `.\gradlew assembleRelease -Ppagpa.debugSignedRelease=true` firma con la clave debug: sirve
+  para probar en un emulador o teléfono propio, pero Google Play la rechaza.
+
+Probado el 2026-11-28: la release en el emulador obtuvo el token del widget real desde `pagpa.org/movil/turnstile`
+y el backend de producción respondió "Usuario o contraseña incorrectos." a un usuario inexistente (Turnstile aceptado).
+
+## Pendiente
+
+1. **Login correcto con un usuario real** desde la release (falta probarlo; las credenciales las escribe su dueño).
+2. **Clave de firma definitiva** para publicar en Google Play (guárdala con respaldo: si se pierde no se puede
+   actualizar la app).
+3. **Cookie `Secure`.** En producción la cookie de refresh es `Secure` y requiere HTTPS (ya es el caso en release).
