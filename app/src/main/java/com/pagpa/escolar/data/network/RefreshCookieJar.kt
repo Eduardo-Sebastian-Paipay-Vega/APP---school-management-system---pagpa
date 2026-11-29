@@ -40,6 +40,25 @@ class RefreshCookieJar(private val storage: CookieStorage) : CookieJar {
         return if (current.matches(url)) listOf(current) else emptyList()
     }
 
+    /**
+     * `[PENDIENTE EN WEB]` Adopta un refresh token entregado en el cuerpo JSON (cliente móvil, §1.1) como si
+     * fuera la cookie `refreshToken` (`Path=/api/v1/auth`, 7 días): el backend lo sigue leyendo de la cookie.
+     */
+    fun adoptBodyToken(token: String, url: HttpUrl, now: Long = System.currentTimeMillis()) {
+        if (token.isBlank()) return
+        val adopted = Cookie.Builder()
+            .name(REFRESH_COOKIE)
+            .value(token)
+            .hostOnlyDomain(url.host)
+            .path(AUTH_PATH)
+            .expiresAt(now + REFRESH_TTL_MS)
+            .httpOnly()
+            .apply { if (url.isHttps) secure() }
+            .build()
+        cookie = adopted
+        storage.save(encode(adopted))
+    }
+
     /** Hay una sesión guardada que se puede intentar renovar. */
     fun hasRefreshCookie(): Boolean = cookie?.let { it.expiresAt > System.currentTimeMillis() } == true
 
@@ -80,5 +99,7 @@ class RefreshCookieJar(private val storage: CookieStorage) : CookieJar {
 
     companion object {
         const val REFRESH_COOKIE = "refreshToken"
+        private const val AUTH_PATH = "/api/v1/auth"
+        private const val REFRESH_TTL_MS = 7L * 24 * 60 * 60 * 1000
     }
 }

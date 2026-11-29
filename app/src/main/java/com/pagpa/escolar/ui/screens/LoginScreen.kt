@@ -94,11 +94,22 @@ private const val OverlayBottom = 0.92f
 @Composable
 fun LoginRoute(
     onLoginSuccess: () -> Unit,
+    /** Usuario precargado (cuenta guardada en el dispositivo). */
+    usuarioInicial: String = "",
+    /** Aviso al abrir (p. ej. "tu sesión venció"). */
+    aviso: String? = null,
+    /** "Olvidé mi PIN y mi contraseña": envía el correo de recuperación al abrir. */
+    recuperarAlAbrir: Boolean = false,
     viewModel: LoginViewModel = viewModel(factory = LoginViewModel.Factory),
 ) {
     val estado by viewModel.state.collectAsState()
     val snackbarHostState = remember { SnackbarHostState() }
     val alExito by rememberUpdatedState(onLoginSuccess)
+
+    LaunchedEffect(Unit) {
+        if (recuperarAlAbrir && usuarioInicial.isNotBlank()) viewModel.recuperarClave(usuarioInicial)
+        else aviso?.let { snackbarHostState.showSnackbar(it) }
+    }
 
     LaunchedEffect(viewModel) {
         viewModel.eventos.collect { evento ->
@@ -115,6 +126,7 @@ fun LoginRoute(
         onRecuperarClave = viewModel::recuperarClave,
         onCampoEditado = viewModel::limpiarError,
         snackbarHostState = snackbarHostState,
+        usuarioInicial = usuarioInicial,
     )
 }
 
@@ -136,8 +148,9 @@ fun LoginScreen(
     onBiometricLogin: (() -> Unit)? = null,
     onCampoEditado: () -> Unit = {},
     snackbarHostState: SnackbarHostState = remember { SnackbarHostState() },
+    usuarioInicial: String = "",
 ) {
-    var usuario by rememberSaveable { mutableStateOf("") }
+    var usuario by rememberSaveable { mutableStateOf(usuarioInicial) }
     var clave by rememberSaveable { mutableStateOf("") }
     var verClave by rememberSaveable { mutableStateOf(false) }
     val puedeIngresar = usuario.isNotBlank() && clave.isNotBlank()

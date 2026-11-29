@@ -5,6 +5,7 @@ plugins {
     alias(libs.plugins.kotlin.android)
     alias(libs.plugins.kotlin.compose)
     alias(libs.plugins.kotlin.serialization)
+    alias(libs.plugins.ksp)
 }
 
 /** URL del API: propiedad `pagpa.apiUrl` si existe; si no, el valor por defecto. Siempre termina en "/". */
@@ -85,6 +86,15 @@ android {
         compose = true
         buildConfig = true
     }
+    testOptions {
+        // Robolectric: Room en memoria y recursos de Android en las pruebas JVM.
+        unitTests.isIncludeAndroidResources = true
+    }
+}
+
+ksp {
+    // Esquema exportado para revisar migraciones de la base local (app/schemas/).
+    arg("room.schemaLocation", "$projectDir/schemas")
 }
 
 kotlin {
@@ -136,10 +146,23 @@ dependencies {
     implementation(libs.okhttp.logging)
     implementation(libs.kotlinx.serialization.json)
     implementation(libs.androidx.webkit)
+    implementation(libs.androidx.camera.camera2)
+    implementation(libs.androidx.camera.lifecycle)
+    implementation(libs.androidx.camera.view)
+    // Modelo de QR incluido en la app (no depende de descargas de Google Play Services).
+    implementation(libs.mlkit.barcode.scanning)
+    implementation(libs.androidx.work.runtime)
+    // Base de datos local (Local-First, contrato §3): SQLite con Room.
+    implementation(libs.androidx.room.runtime)
+    implementation(libs.androidx.room.ktx)
+    ksp(libs.androidx.room.compiler)
 
     testImplementation(libs.junit)
     testImplementation(libs.okhttp.mockwebserver)
     testImplementation(libs.kotlinx.coroutines.test)
+    testImplementation(libs.robolectric)
+    testImplementation(libs.androidx.test.core)
+    testImplementation(libs.androidx.room.testing)
     androidTestImplementation(libs.androidx.junit)
     androidTestImplementation(libs.androidx.espresso.core)
     androidTestImplementation(platform(libs.androidx.compose.bom))

@@ -1,0 +1,1241 @@
+{
+  "formatVersion": 1,
+  "database": {
+    "version": 1,
+    "identityHash": "6ca22962e984b1c136450975eaadb195",
+    "entities": [
+      {
+        "tableName": "cached_sections",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`id` TEXT NOT NULL, `tenant_id` TEXT NOT NULL, `anio_lectivo_id` TEXT, `nivel` TEXT NOT NULL, `grado` INTEGER NOT NULL, `seccion` TEXT NOT NULL, `aforo_maximo` INTEGER, `tutor_id` TEXT, `tutor_nombre` TEXT, `matriculados_activos` INTEGER NOT NULL, `refreshed_at` TEXT NOT NULL, PRIMARY KEY(`id`))",
+        "fields": [
+          {
+            "fieldPath": "id",
+            "columnName": "id",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "tenantId",
+            "columnName": "tenant_id",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "anioLectivoId",
+            "columnName": "anio_lectivo_id",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "nivel",
+            "columnName": "nivel",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "grado",
+            "columnName": "grado",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "seccion",
+            "columnName": "seccion",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "aforoMaximo",
+            "columnName": "aforo_maximo",
+            "affinity": "INTEGER"
+          },
+          {
+            "fieldPath": "tutorId",
+            "columnName": "tutor_id",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "tutorNombre",
+            "columnName": "tutor_nombre",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "matriculadosActivos",
+            "columnName": "matriculados_activos",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "refreshedAt",
+            "columnName": "refreshed_at",
+            "affinity": "TEXT",
+            "notNull": true
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": false,
+          "columnNames": [
+            "id"
+          ]
+        },
+        "indices": [
+          {
+            "name": "index_cached_sections_tenant_id",
+            "unique": false,
+            "columnNames": [
+              "tenant_id"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `index_cached_sections_tenant_id` ON `${TABLE_NAME}` (`tenant_id`)"
+          },
+          {
+            "name": "index_cached_sections_tenant_id_nivel_grado",
+            "unique": false,
+            "columnNames": [
+              "tenant_id",
+              "nivel",
+              "grado"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `index_cached_sections_tenant_id_nivel_grado` ON `${TABLE_NAME}` (`tenant_id`, `nivel`, `grado`)"
+          }
+        ]
+      },
+      {
+        "tableName": "cached_students",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`matricula_id` TEXT NOT NULL, `tenant_id` TEXT NOT NULL, `estudiante_id` TEXT NOT NULL, `seccion_id` TEXT NOT NULL, `anio_lectivo_id` TEXT, `nivel` TEXT NOT NULL, `grado` INTEGER NOT NULL, `seccion` TEXT NOT NULL, `nombres` TEXT NOT NULL, `apellido_paterno` TEXT NOT NULL, `apellido_materno` TEXT, `tipo_documento` TEXT, `documento_ultimos4` TEXT, `codigo_siagie` TEXT, `foto_url` TEXT, `estado_matricula` TEXT NOT NULL, `estado_asistencia` TEXT NOT NULL, `estado_motivo` TEXT, `carne_activo` INTEGER NOT NULL, `refreshed_at` TEXT NOT NULL, PRIMARY KEY(`matricula_id`))",
+        "fields": [
+          {
+            "fieldPath": "matriculaId",
+            "columnName": "matricula_id",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "tenantId",
+            "columnName": "tenant_id",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "estudianteId",
+            "columnName": "estudiante_id",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "seccionId",
+            "columnName": "seccion_id",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "anioLectivoId",
+            "columnName": "anio_lectivo_id",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "nivel",
+            "columnName": "nivel",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "grado",
+            "columnName": "grado",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "seccion",
+            "columnName": "seccion",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "nombres",
+            "columnName": "nombres",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "apellidoPaterno",
+            "columnName": "apellido_paterno",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "apellidoMaterno",
+            "columnName": "apellido_materno",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "tipoDocumento",
+            "columnName": "tipo_documento",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "documentoUltimos4",
+            "columnName": "documento_ultimos4",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "codigoSiagie",
+            "columnName": "codigo_siagie",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "fotoUrl",
+            "columnName": "foto_url",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "estadoMatricula",
+            "columnName": "estado_matricula",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "estadoAsistencia",
+            "columnName": "estado_asistencia",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "estadoMotivo",
+            "columnName": "estado_motivo",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "carneActivo",
+            "columnName": "carne_activo",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "refreshedAt",
+            "columnName": "refreshed_at",
+            "affinity": "TEXT",
+            "notNull": true
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": false,
+          "columnNames": [
+            "matricula_id"
+          ]
+        },
+        "indices": [
+          {
+            "name": "index_cached_students_tenant_id",
+            "unique": false,
+            "columnNames": [
+              "tenant_id"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `index_cached_students_tenant_id` ON `${TABLE_NAME}` (`tenant_id`)"
+          },
+          {
+            "name": "index_cached_students_seccion_id",
+            "unique": false,
+            "columnNames": [
+              "seccion_id"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `index_cached_students_seccion_id` ON `${TABLE_NAME}` (`seccion_id`)"
+          },
+          {
+            "name": "index_cached_students_estudiante_id",
+            "unique": false,
+            "columnNames": [
+              "estudiante_id"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `index_cached_students_estudiante_id` ON `${TABLE_NAME}` (`estudiante_id`)"
+          },
+          {
+            "name": "index_cached_students_apellido_paterno",
+            "unique": false,
+            "columnNames": [
+              "apellido_paterno"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `index_cached_students_apellido_paterno` ON `${TABLE_NAME}` (`apellido_paterno`)"
+          }
+        ]
+      },
+      {
+        "tableName": "cached_credentials",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`token_hash` TEXT NOT NULL, `tenant_id` TEXT NOT NULL, `estamento` TEXT NOT NULL, `persona_id` TEXT NOT NULL, `matricula_id` TEXT, `titular` TEXT NOT NULL, `detalle` TEXT, `estado` TEXT NOT NULL, `refreshed_at` TEXT NOT NULL, PRIMARY KEY(`token_hash`))",
+        "fields": [
+          {
+            "fieldPath": "tokenHash",
+            "columnName": "token_hash",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "tenantId",
+            "columnName": "tenant_id",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "estamento",
+            "columnName": "estamento",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "personaId",
+            "columnName": "persona_id",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "matriculaId",
+            "columnName": "matricula_id",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "titular",
+            "columnName": "titular",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "detalle",
+            "columnName": "detalle",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "estado",
+            "columnName": "estado",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "refreshedAt",
+            "columnName": "refreshed_at",
+            "affinity": "TEXT",
+            "notNull": true
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": false,
+          "columnNames": [
+            "token_hash"
+          ]
+        },
+        "indices": [
+          {
+            "name": "index_cached_credentials_tenant_id",
+            "unique": false,
+            "columnNames": [
+              "tenant_id"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `index_cached_credentials_tenant_id` ON `${TABLE_NAME}` (`tenant_id`)"
+          },
+          {
+            "name": "index_cached_credentials_persona_id",
+            "unique": false,
+            "columnNames": [
+              "persona_id"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `index_cached_credentials_persona_id` ON `${TABLE_NAME}` (`persona_id`)"
+          }
+        ]
+      },
+      {
+        "tableName": "cached_grades",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`id` TEXT NOT NULL, `tenant_id` TEXT NOT NULL, `matricula_id` TEXT NOT NULL, `evaluacion_id` TEXT NOT NULL, `evaluacion_nombre` TEXT NOT NULL, `curso_id` TEXT NOT NULL, `curso_nombre` TEXT NOT NULL, `periodo_id` TEXT NOT NULL, `periodo_nombre` TEXT NOT NULL, `nota_vigesimal` REAL, `nota_literal` TEXT, `publicada` INTEGER NOT NULL, `version_lock` INTEGER NOT NULL, `updated_at` TEXT, PRIMARY KEY(`id`))",
+        "fields": [
+          {
+            "fieldPath": "id",
+            "columnName": "id",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "tenantId",
+            "columnName": "tenant_id",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "matriculaId",
+            "columnName": "matricula_id",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "evaluacionId",
+            "columnName": "evaluacion_id",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "evaluacionNombre",
+            "columnName": "evaluacion_nombre",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "cursoId",
+            "columnName": "curso_id",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "cursoNombre",
+            "columnName": "curso_nombre",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "periodoId",
+            "columnName": "periodo_id",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "periodoNombre",
+            "columnName": "periodo_nombre",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "notaVigesimal",
+            "columnName": "nota_vigesimal",
+            "affinity": "REAL"
+          },
+          {
+            "fieldPath": "notaLiteral",
+            "columnName": "nota_literal",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "publicada",
+            "columnName": "publicada",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "versionLock",
+            "columnName": "version_lock",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "updatedAt",
+            "columnName": "updated_at",
+            "affinity": "TEXT"
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": false,
+          "columnNames": [
+            "id"
+          ]
+        },
+        "indices": [
+          {
+            "name": "index_cached_grades_matricula_id",
+            "unique": false,
+            "columnNames": [
+              "matricula_id"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `index_cached_grades_matricula_id` ON `${TABLE_NAME}` (`matricula_id`)"
+          },
+          {
+            "name": "index_cached_grades_tenant_id",
+            "unique": false,
+            "columnNames": [
+              "tenant_id"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `index_cached_grades_tenant_id` ON `${TABLE_NAME}` (`tenant_id`)"
+          }
+        ]
+      },
+      {
+        "tableName": "flujo_puerta",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`local_uuid` TEXT NOT NULL, `id` TEXT, `tenant_id` TEXT NOT NULL, `tipo_persona` TEXT NOT NULL, `persona_id` TEXT, `titular` TEXT, `detalle` TEXT, `tipo_evento` TEXT NOT NULL, `metodo_verificacion` TEXT NOT NULL, `fecha` TEXT NOT NULL, `hora_registro` TEXT NOT NULL, `puerta` TEXT NOT NULL, `documento_ultimos4` TEXT, `device_id` TEXT NOT NULL, `operador_id` TEXT NOT NULL, `captured_at` TEXT NOT NULL, `synced_at` TEXT, `sync_status` TEXT NOT NULL, `validacion` TEXT NOT NULL, PRIMARY KEY(`local_uuid`))",
+        "fields": [
+          {
+            "fieldPath": "localUuid",
+            "columnName": "local_uuid",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "id",
+            "columnName": "id",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "tenantId",
+            "columnName": "tenant_id",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "tipoPersona",
+            "columnName": "tipo_persona",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "personaId",
+            "columnName": "persona_id",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "titular",
+            "columnName": "titular",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "detalle",
+            "columnName": "detalle",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "tipoEvento",
+            "columnName": "tipo_evento",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "metodoVerificacion",
+            "columnName": "metodo_verificacion",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "fecha",
+            "columnName": "fecha",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "horaRegistro",
+            "columnName": "hora_registro",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "puerta",
+            "columnName": "puerta",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "documentoUltimos4",
+            "columnName": "documento_ultimos4",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "deviceId",
+            "columnName": "device_id",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "operadorId",
+            "columnName": "operador_id",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "capturedAt",
+            "columnName": "captured_at",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "syncedAt",
+            "columnName": "synced_at",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "syncStatus",
+            "columnName": "sync_status",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "validacion",
+            "columnName": "validacion",
+            "affinity": "TEXT",
+            "notNull": true
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": false,
+          "columnNames": [
+            "local_uuid"
+          ]
+        },
+        "indices": [
+          {
+            "name": "index_flujo_puerta_tenant_id_fecha",
+            "unique": false,
+            "columnNames": [
+              "tenant_id",
+              "fecha"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `index_flujo_puerta_tenant_id_fecha` ON `${TABLE_NAME}` (`tenant_id`, `fecha`)"
+          },
+          {
+            "name": "index_flujo_puerta_persona_id",
+            "unique": false,
+            "columnNames": [
+              "persona_id"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `index_flujo_puerta_persona_id` ON `${TABLE_NAME}` (`persona_id`)"
+          }
+        ]
+      },
+      {
+        "tableName": "visitantes_externos",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`local_uuid` TEXT NOT NULL, `tenant_id` TEXT NOT NULL, `flujo_puerta_local_uuid` TEXT NOT NULL, `dni_cifrado` TEXT NOT NULL, `dni_hash_local` TEXT NOT NULL, `dni_ultimos4` TEXT NOT NULL, `nombres_completos` TEXT NOT NULL, `motivo_visita` TEXT NOT NULL, `persona_autoriza` TEXT, `area_destino` TEXT, `estado_verificacion` TEXT NOT NULL, `hora_ingreso` TEXT NOT NULL, `hora_salida` TEXT, `operador_id` TEXT NOT NULL, `captured_at` TEXT NOT NULL, `synced_at` TEXT, `sync_status` TEXT NOT NULL, PRIMARY KEY(`local_uuid`))",
+        "fields": [
+          {
+            "fieldPath": "localUuid",
+            "columnName": "local_uuid",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "tenantId",
+            "columnName": "tenant_id",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "flujoPuertaLocalUuid",
+            "columnName": "flujo_puerta_local_uuid",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "dniCifrado",
+            "columnName": "dni_cifrado",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "dniHashLocal",
+            "columnName": "dni_hash_local",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "dniUltimos4",
+            "columnName": "dni_ultimos4",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "nombresCompletos",
+            "columnName": "nombres_completos",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "motivoVisita",
+            "columnName": "motivo_visita",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "personaAutoriza",
+            "columnName": "persona_autoriza",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "areaDestino",
+            "columnName": "area_destino",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "estadoVerificacion",
+            "columnName": "estado_verificacion",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "horaIngreso",
+            "columnName": "hora_ingreso",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "horaSalida",
+            "columnName": "hora_salida",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "operadorId",
+            "columnName": "operador_id",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "capturedAt",
+            "columnName": "captured_at",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "syncedAt",
+            "columnName": "synced_at",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "syncStatus",
+            "columnName": "sync_status",
+            "affinity": "TEXT",
+            "notNull": true
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": false,
+          "columnNames": [
+            "local_uuid"
+          ]
+        },
+        "indices": [
+          {
+            "name": "index_visitantes_externos_tenant_id_captured_at",
+            "unique": false,
+            "columnNames": [
+              "tenant_id",
+              "captured_at"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `index_visitantes_externos_tenant_id_captured_at` ON `${TABLE_NAME}` (`tenant_id`, `captured_at`)"
+          },
+          {
+            "name": "index_visitantes_externos_dni_hash_local",
+            "unique": false,
+            "columnNames": [
+              "dni_hash_local"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `index_visitantes_externos_dni_hash_local` ON `${TABLE_NAME}` (`dni_hash_local`)"
+          }
+        ]
+      },
+      {
+        "tableName": "asistencias_alumnos",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`local_uuid` TEXT NOT NULL, `server_id` TEXT, `tenant_id` TEXT NOT NULL, `matricula_id` TEXT, `fecha` TEXT NOT NULL, `hora_registro` TEXT, `estado` TEXT NOT NULL, `origen` TEXT NOT NULL, `justificada` INTEGER NOT NULL, `observacion` TEXT, `updated_at` TEXT NOT NULL, `captured_at` TEXT NOT NULL, `synced_at` TEXT, `sync_status` TEXT NOT NULL, PRIMARY KEY(`local_uuid`))",
+        "fields": [
+          {
+            "fieldPath": "localUuid",
+            "columnName": "local_uuid",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "serverId",
+            "columnName": "server_id",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "tenantId",
+            "columnName": "tenant_id",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "matriculaId",
+            "columnName": "matricula_id",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "fecha",
+            "columnName": "fecha",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "horaRegistro",
+            "columnName": "hora_registro",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "estado",
+            "columnName": "estado",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "origen",
+            "columnName": "origen",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "justificada",
+            "columnName": "justificada",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "observacion",
+            "columnName": "observacion",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "updatedAt",
+            "columnName": "updated_at",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "capturedAt",
+            "columnName": "captured_at",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "syncedAt",
+            "columnName": "synced_at",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "syncStatus",
+            "columnName": "sync_status",
+            "affinity": "TEXT",
+            "notNull": true
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": false,
+          "columnNames": [
+            "local_uuid"
+          ]
+        },
+        "indices": [
+          {
+            "name": "index_asistencias_alumnos_matricula_id_fecha",
+            "unique": true,
+            "columnNames": [
+              "matricula_id",
+              "fecha"
+            ],
+            "orders": [],
+            "createSql": "CREATE UNIQUE INDEX IF NOT EXISTS `index_asistencias_alumnos_matricula_id_fecha` ON `${TABLE_NAME}` (`matricula_id`, `fecha`)"
+          },
+          {
+            "name": "index_asistencias_alumnos_server_id",
+            "unique": false,
+            "columnNames": [
+              "server_id"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `index_asistencias_alumnos_server_id` ON `${TABLE_NAME}` (`server_id`)"
+          },
+          {
+            "name": "index_asistencias_alumnos_tenant_id_fecha",
+            "unique": false,
+            "columnNames": [
+              "tenant_id",
+              "fecha"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `index_asistencias_alumnos_tenant_id_fecha` ON `${TABLE_NAME}` (`tenant_id`, `fecha`)"
+          }
+        ]
+      },
+      {
+        "tableName": "observaciones_estudiantes",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`local_uuid` TEXT NOT NULL, `id` TEXT, `tenant_id` TEXT NOT NULL, `estudiante_id` TEXT NOT NULL, `matricula_id` TEXT, `autor_id` TEXT NOT NULL, `autor_rol` TEXT NOT NULL, `autor_nombre` TEXT, `categoria` TEXT NOT NULL, `severidad` TEXT NOT NULL, `comentario` TEXT NOT NULL, `visible_apoderado` INTEGER NOT NULL, `created_at` TEXT NOT NULL, `synced_at` TEXT, `sync_status` TEXT NOT NULL, PRIMARY KEY(`local_uuid`))",
+        "fields": [
+          {
+            "fieldPath": "localUuid",
+            "columnName": "local_uuid",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "id",
+            "columnName": "id",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "tenantId",
+            "columnName": "tenant_id",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "estudianteId",
+            "columnName": "estudiante_id",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "matriculaId",
+            "columnName": "matricula_id",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "autorId",
+            "columnName": "autor_id",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "autorRol",
+            "columnName": "autor_rol",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "autorNombre",
+            "columnName": "autor_nombre",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "categoria",
+            "columnName": "categoria",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "severidad",
+            "columnName": "severidad",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "comentario",
+            "columnName": "comentario",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "visibleApoderado",
+            "columnName": "visible_apoderado",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "createdAt",
+            "columnName": "created_at",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "syncedAt",
+            "columnName": "synced_at",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "syncStatus",
+            "columnName": "sync_status",
+            "affinity": "TEXT",
+            "notNull": true
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": false,
+          "columnNames": [
+            "local_uuid"
+          ]
+        },
+        "indices": [
+          {
+            "name": "index_observaciones_estudiantes_estudiante_id_created_at",
+            "unique": false,
+            "columnNames": [
+              "estudiante_id",
+              "created_at"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `index_observaciones_estudiantes_estudiante_id_created_at` ON `${TABLE_NAME}` (`estudiante_id`, `created_at`)"
+          },
+          {
+            "name": "index_observaciones_estudiantes_tenant_id",
+            "unique": false,
+            "columnNames": [
+              "tenant_id"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `index_observaciones_estudiantes_tenant_id` ON `${TABLE_NAME}` (`tenant_id`)"
+          }
+        ]
+      },
+      {
+        "tableName": "local_audit_logs",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`local_uuid` TEXT NOT NULL, `tenant_id` TEXT NOT NULL, `usuario_id` TEXT NOT NULL, `rol_activo` TEXT, `device_id` TEXT NOT NULL, `modulo` TEXT NOT NULL, `accion` TEXT NOT NULL, `tabla_afectada` TEXT, `registro_id` TEXT, `payload_anterior` TEXT, `payload_nuevo` TEXT, `captured_at` TEXT NOT NULL, `synced_at` TEXT, `sync_status` TEXT NOT NULL, PRIMARY KEY(`local_uuid`))",
+        "fields": [
+          {
+            "fieldPath": "localUuid",
+            "columnName": "local_uuid",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "tenantId",
+            "columnName": "tenant_id",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "usuarioId",
+            "columnName": "usuario_id",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "rolActivo",
+            "columnName": "rol_activo",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "deviceId",
+            "columnName": "device_id",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "modulo",
+            "columnName": "modulo",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "accion",
+            "columnName": "accion",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "tablaAfectada",
+            "columnName": "tabla_afectada",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "registroId",
+            "columnName": "registro_id",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "payloadAnterior",
+            "columnName": "payload_anterior",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "payloadNuevo",
+            "columnName": "payload_nuevo",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "capturedAt",
+            "columnName": "captured_at",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "syncedAt",
+            "columnName": "synced_at",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "syncStatus",
+            "columnName": "sync_status",
+            "affinity": "TEXT",
+            "notNull": true
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": false,
+          "columnNames": [
+            "local_uuid"
+          ]
+        },
+        "indices": [
+          {
+            "name": "index_local_audit_logs_tenant_id_captured_at",
+            "unique": false,
+            "columnNames": [
+              "tenant_id",
+              "captured_at"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `index_local_audit_logs_tenant_id_captured_at` ON `${TABLE_NAME}` (`tenant_id`, `captured_at`)"
+          },
+          {
+            "name": "index_local_audit_logs_accion",
+            "unique": false,
+            "columnNames": [
+              "accion"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `index_local_audit_logs_accion` ON `${TABLE_NAME}` (`accion`)"
+          }
+        ]
+      },
+      {
+        "tableName": "sync_queue",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`local_uuid` TEXT NOT NULL, `tenant_id` TEXT NOT NULL, `entity_type` TEXT NOT NULL, `entity_local_uuid` TEXT NOT NULL, `device_id` TEXT NOT NULL, `id_operador` TEXT NOT NULL, `captured_at` TEXT NOT NULL, `synced_at` TEXT, `sync_status` TEXT NOT NULL, `version_lock` INTEGER NOT NULL, `payload` TEXT NOT NULL, `attempts` INTEGER NOT NULL, `last_error` TEXT, `server_record` TEXT, PRIMARY KEY(`local_uuid`))",
+        "fields": [
+          {
+            "fieldPath": "localUuid",
+            "columnName": "local_uuid",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "tenantId",
+            "columnName": "tenant_id",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "entityType",
+            "columnName": "entity_type",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "entityLocalUuid",
+            "columnName": "entity_local_uuid",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "deviceId",
+            "columnName": "device_id",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "idOperador",
+            "columnName": "id_operador",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "capturedAt",
+            "columnName": "captured_at",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "syncedAt",
+            "columnName": "synced_at",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "syncStatus",
+            "columnName": "sync_status",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "versionLock",
+            "columnName": "version_lock",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "payload",
+            "columnName": "payload",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "attempts",
+            "columnName": "attempts",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "lastError",
+            "columnName": "last_error",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "serverRecord",
+            "columnName": "server_record",
+            "affinity": "TEXT"
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": false,
+          "columnNames": [
+            "local_uuid"
+          ]
+        },
+        "indices": [
+          {
+            "name": "index_sync_queue_sync_status_captured_at",
+            "unique": false,
+            "columnNames": [
+              "sync_status",
+              "captured_at"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `index_sync_queue_sync_status_captured_at` ON `${TABLE_NAME}` (`sync_status`, `captured_at`)"
+          },
+          {
+            "name": "index_sync_queue_id_operador_sync_status",
+            "unique": false,
+            "columnNames": [
+              "id_operador",
+              "sync_status"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `index_sync_queue_id_operador_sync_status` ON `${TABLE_NAME}` (`id_operador`, `sync_status`)"
+          },
+          {
+            "name": "index_sync_queue_entity_local_uuid",
+            "unique": false,
+            "columnNames": [
+              "entity_local_uuid"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `index_sync_queue_entity_local_uuid` ON `${TABLE_NAME}` (`entity_local_uuid`)"
+          }
+        ]
+      },
+      {
+        "tableName": "sync_meta",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`key` TEXT NOT NULL, `value` TEXT NOT NULL, PRIMARY KEY(`key`))",
+        "fields": [
+          {
+            "fieldPath": "key",
+            "columnName": "key",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "value",
+            "columnName": "value",
+            "affinity": "TEXT",
+            "notNull": true
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": false,
+          "columnNames": [
+            "key"
+          ]
+        }
+      }
+    ],
+    "setupQueries": [
+      "CREATE TABLE IF NOT EXISTS room_master_table (id INTEGER PRIMARY KEY,identity_hash TEXT)",
+      "INSERT OR REPLACE INTO room_master_table (id,identity_hash) VALUES(42, '6ca22962e984b1c136450975eaadb195')"
+    ]
+  }
+}
