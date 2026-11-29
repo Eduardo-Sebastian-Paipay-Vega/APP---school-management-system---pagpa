@@ -1,2 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
-<full-backup-content />
+<full-backup-content>
+    <exclude domain="sharedpref" path="pagpa_secure.xml" />
+    <exclude domain="database" path="pagpa_local.db" />
+    <exclude domain="database" path="pagpa_local.db-wal" />
+    <exclude domain="database" path="pagpa_local.db-shm" />
+</full-backup-content>

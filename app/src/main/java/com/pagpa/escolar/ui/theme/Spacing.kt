@@ -38,6 +38,12 @@ data class PagpaSizes(
     val avatar: Dp = 56.dp,
     /** Alto del área de la verificación Turnstile (el desafío interactivo puede crecer). */
     val challenge: Dp = 320.dp,
+    /** Tecla del teclado de PIN (cómoda para el pulgar). */
+    val pinKey: Dp = 72.dp,
+    /** Punto indicador de cada dígito del PIN. */
+    val pinDot: Dp = 14.dp,
+    /** Visor de la cámara del escáner QR. */
+    val scanner: Dp = 280.dp,
 )
 
 internal val LocalPagpaSpacing = staticCompositionLocalOf { PagpaSpacing() }

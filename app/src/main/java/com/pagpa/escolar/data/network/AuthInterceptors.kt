@@ -29,6 +29,8 @@ class TokenAuthenticator(
     private val session: SessionManager,
     private val authApi: () -> AuthApi,
     private val cookies: RefreshCookieJar,
+    /** Para adoptar un `refreshToken` devuelto en el cuerpo (cliente móvil, contrato §1.1). */
+    private val apiBaseUrl: okhttp3.HttpUrl? = null,
 ) : Authenticator {
 
     override fun authenticate(route: Route?, response: Response): Request? {
@@ -42,6 +44,7 @@ class TokenAuthenticator(
             val result = runCatching { authApi().refreshBlocking().execute() }.getOrNull()
             val body = result?.body()
             if (result?.isSuccessful == true && body?.success == true && body.data != null) {
+                body.data.refreshToken?.let { t -> apiBaseUrl?.let { cookies.adoptBodyToken(t, it) } }
                 session.start(body.data)
                 body.data.accessToken
             } else {

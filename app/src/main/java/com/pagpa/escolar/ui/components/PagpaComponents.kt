@@ -46,6 +46,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.text.input.VisualTransformation
 import androidx.compose.ui.unit.Dp
@@ -110,11 +111,17 @@ fun PagpaSecondaryButton(
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
     enabled: Boolean = true,
+    /** Color del texto y del borde sobre fondos oscuros (p. ej. el panel de cámara). */
+    contentColor: Color? = null,
 ) {
     OutlinedButton(
         onClick = onClick,
         enabled = enabled,
         shape = MaterialTheme.shapes.large,
+        colors = contentColor?.let { ButtonDefaults.outlinedButtonColors(contentColor = it) }
+            ?: ButtonDefaults.outlinedButtonColors(),
+        border = contentColor?.let { BorderStroke(PagpaTheme.spacing.xxs, it) }
+            ?: ButtonDefaults.outlinedButtonBorder(enabled),
         modifier = modifier
             .fillMaxWidth()
             .height(PagpaTheme.sizes.buttonHeight),
